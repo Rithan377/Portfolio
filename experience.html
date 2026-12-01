@@ -4,6 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Experience, Education &amp; Skills — Rithan N</title>
+  <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -45,13 +46,25 @@
               <span style="font-size:13.5px; color:#666666;">Download or preview the full PDF directly below.</span>
             </div>
             <div class="cv-toolbar-actions">
-              <a class="button" href="assets/Rithan_N_CV.pdf" download="Rithan_N_CV.pdf">Download CV</a>
+              <a class="button-cv-red" href="assets/Rithan_N_CV.pdf" download="Rithan_N_CV.pdf">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                  <polyline points="14 2 14 8 20 8"></polyline>
+                  <path d="M12 18v-6"></path>
+                  <path d="M9.5 15.5 12 18l2.5-2.5"></path>
+                </svg>
+                Download CV
+              </a>
               <button type="button" class="button-outline" id="toggle-cv-preview" aria-expanded="false">Preview CV</button>
             </div>
           </div>
 
           <div class="cv-preview-box" id="cv-preview-box">
-            <iframe src="assets/Rithan_N_CV.pdf" title="Rithan N CV Preview"></iframe>
+            <div class="cv-preview-bar">
+              <button type="button" id="expand-cv-preview">Expand</button>
+              <button type="button" id="close-cv-preview">Close</button>
+            </div>
+            <iframe src="assets/Rithan_N_CV.pdf#toolbar=0&amp;navpanes=0&amp;scrollbar=1" title="Rithan N CV Preview"></iframe>
           </div>
 
           <!-- Work Experience -->
@@ -180,12 +193,38 @@
     document.addEventListener("DOMContentLoaded", function () {
       var btn = document.getElementById("toggle-cv-preview");
       var box = document.getElementById("cv-preview-box");
+      var expandBtn = document.getElementById("expand-cv-preview");
+      var closeBtn = document.getElementById("close-cv-preview");
       if (!btn || !box) return;
+
+      function setOpen(open) {
+        box.classList.toggle("is-open", open);
+        btn.setAttribute("aria-expanded", String(open));
+        btn.textContent = open ? "Hide Preview" : "Preview CV";
+        if (!open && document.fullscreenElement === box && document.exitFullscreen) {
+          document.exitFullscreen();
+        }
+      }
+
       btn.addEventListener("click", function () {
-        var isOpen = box.classList.toggle("is-open");
-        btn.setAttribute("aria-expanded", String(isOpen));
-        btn.textContent = isOpen ? "Hide CV Preview" : "Preview CV";
+        setOpen(!box.classList.contains("is-open"));
       });
+
+      if (closeBtn) {
+        closeBtn.addEventListener("click", function () {
+          setOpen(false);
+        });
+      }
+
+      if (expandBtn) {
+        expandBtn.addEventListener("click", function () {
+          if (document.fullscreenElement === box) {
+            document.exitFullscreen();
+          } else if (box.requestFullscreen) {
+            box.requestFullscreen();
+          }
+        });
+      }
     });
   </script>
 </body>

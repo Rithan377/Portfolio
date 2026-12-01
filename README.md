@@ -10,3 +10,4 @@ Personal academic and engineering portfolio showcasing research in computational
 ## GitHub Pages Hosting
 This static site is ready for GitHub Pages (`main` branch, `/` root). Once Pages is enabled in repository settings, it will be served at:
 `https://rithan377.github.io/Portfolio/`
+

@@ -765,15 +765,40 @@ p {
 }
 
 .cv-toolbar .button,
-.cv-toolbar .button-outline {
+.cv-toolbar .button-outline,
+.cv-toolbar .button-cv-red {
   margin-top: 0;
   margin-left: 0;
+}
+
+.button-cv-red {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 20px;
+  font-family: Georgia, "Times New Roman", Times, serif;
+  font-size: 14px;
+  line-height: 40px;
+  color: #ffffff;
+  background-color: #b91c1c;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.button-cv-red:hover {
+  background-color: #991b1b;
+  color: #ffffff;
+}
+
+.button-cv-red svg {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
 }
 
 .cv-preview-box {
   display: none;
   margin-bottom: 28px;
-  padding: 8px;
   border: 1px solid #e5e5e5;
   background: #ffffff;
 }
@@ -782,9 +807,43 @@ p {
   display: block;
 }
 
+.cv-preview-box:fullscreen {
+  padding: 12px;
+  background: #141414;
+}
+
+.cv-preview-box:fullscreen iframe {
+  height: calc(100vh - 64px);
+}
+
+.cv-preview-bar {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 8px 10px;
+  background: #faf9f6;
+  border-bottom: 1px solid #e5e5e5;
+}
+
+.cv-preview-bar button {
+  padding: 5px 14px;
+  font-family: Georgia, "Times New Roman", Times, serif;
+  font-size: 13px;
+  color: #141414;
+  background: #ffffff;
+  border: 1px solid #d4d4d4;
+  cursor: pointer;
+}
+
+.cv-preview-bar button:hover {
+  border-color: #f78f07;
+  color: #d97706;
+}
+
 .cv-preview-box iframe {
   width: 100%;
-  height: 620px;
+  height: 640px;
   border: none;
   display: block;
 }
