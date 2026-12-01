@@ -38,87 +38,109 @@
     <div class="container">
       <div class="content-grid">
         <div>
+          <!-- CV Download & Inline Preview Toolbar -->
+          <div class="cv-toolbar">
+            <div>
+              <strong style="color:#111111;">Curriculum Vitae</strong><br>
+              <span style="font-size:13.5px; color:#666666;">Download or preview the full PDF directly below.</span>
+            </div>
+            <div class="cv-toolbar-actions">
+              <a class="button" href="assets/Rithan_N_CV.pdf" download="Rithan_N_CV.pdf">Download CV</a>
+              <button type="button" class="button-outline" id="toggle-cv-preview" aria-expanded="false">Preview CV</button>
+            </div>
+          </div>
+
+          <div class="cv-preview-box" id="cv-preview-box">
+            <iframe src="assets/Rithan_N_CV.pdf" title="Rithan N CV Preview"></iframe>
+          </div>
+
+          <!-- Work Experience -->
           <div class="section-block">
             <h3>Work Experience</h3>
-            <div class="entry-list">
-              <article id="polyview" class="entry-item entry-item--highlight">
-                <div class="entry-header">
-                  <h4 class="entry-title">ML Engineer &mdash; Polyview</h4>
-                  <span class="entry-date">Jun 2026 &ndash; Sep 2026 &middot; Chennai</span>
-                </div>
-                <ul class="entry-bullets">
-                  <li>Trained a custom image segmentation model from scratch, optimizing pixel-wise relational learning for live object identification in drones across datasets exceeding <strong>3 GB</strong>.</li>
-                  <li>Performed model training and optimization, achieving <strong>15% better object identification</strong> performance than <strong>YOLOv8-L</strong>.</li>
-                </ul>
-              </article>
 
-              <article id="revamp" class="entry-item">
-                <div class="entry-header">
-                  <h4 class="entry-title">Data Analyst &mdash; REVAMP</h4>
-                  <span class="entry-date">Feb 2025 &ndash; Mar 2025 &middot; Chennai</span>
-                </div>
-                <ul class="entry-bullets">
-                  <li>Cleaned messy datasets, created <strong>Power BI</strong> dashboards, and wrote <strong>DAX</strong> formulas for operational data analysis.</li>
-                  <li>Built practical experience in data cleaning, Power BI, and DAX while translating raw records into actionable insights.</li>
-                </ul>
-              </article>
-            </div>
+            <article id="polyview" class="cv-entry">
+              <div class="cv-entry-head">
+                <h4 class="cv-entry-role">ML Engineer</h4>
+                <span class="entry-date">Jun 2026 &ndash; Sep 2026</span>
+              </div>
+              <div class="cv-entry-org"><strong>Polyview</strong> &middot; Chennai</div>
+              <ul class="entry-bullets">
+                <li>Trained a custom image segmentation model from scratch, optimizing pixel-wise relational learning for live object identification in drones across datasets exceeding <strong>3 GB</strong>.</li>
+                <li>Achieved <strong>15% better object identification</strong> performance than <strong>YOLOv8-L</strong>.</li>
+              </ul>
+            </article>
+
+            <article id="revamp" class="cv-entry">
+              <div class="cv-entry-head">
+                <h4 class="cv-entry-role">Data Analyst</h4>
+                <span class="entry-date">Feb 2025 &ndash; Mar 2025</span>
+              </div>
+              <div class="cv-entry-org"><strong>REVAMP</strong> &middot; Chennai</div>
+              <ul class="entry-bullets">
+                <li>Cleaned raw datasets, built interactive <strong>Power BI</strong> dashboards, and wrote <strong>DAX</strong> measures for operational reporting.</li>
+                <li>Translated messy records into structured business insights.</li>
+              </ul>
+            </article>
           </div>
 
+          <!-- Roles of Responsibility -->
           <div id="healthcare" class="section-block">
             <h3>Roles of Responsibility</h3>
-            <div class="entry-list">
-              <article class="entry-item">
-                <div class="entry-header">
-                  <h4 class="entry-title">Panimalar Engineering College &mdash; Intervista AI Platform</h4>
-                  <span class="entry-date">Sept 2026</span>
-                </div>
-                <ul class="entry-bullets">
-                  <li>Assisted in building Intervista, an AI-powered interview platform for conducting mock tests and training juniors for placements.</li>
-                  <li>Fine-tuned Llama 3.1 8B for an HR interview module deployed on DigitalOcean and designed an Electron-based proctoring application.</li>
-                  <li>Currently used by <strong>700+ students</strong> for AI-driven mock interviews and placement preparation.</li>
-                </ul>
-              </article>
 
-              <article class="entry-item">
-                <div class="entry-header">
-                  <h4 class="entry-title">Stanley Govt Hospital &mdash; Outpatient Record System</h4>
-                  <span class="entry-date">May 2025</span>
-                </div>
-                <ul class="entry-bullets">
-                  <li>Built an outpatient record management mobile app using Flutter and local Hive database with authentication, access control, and resource allocation.</li>
-                  <li>Improved patient data management by <strong>80%</strong>; used by <strong>40+ doctors</strong> and supporting <strong>400+ patient records</strong> in real time.</li>
-                </ul>
-              </article>
+            <article class="cv-entry">
+              <div class="cv-entry-head">
+                <h4 class="cv-entry-role">Intervista &mdash; AI Mock Interview &amp; Proctoring Platform</h4>
+                <span class="entry-date">Sept 2026</span>
+              </div>
+              <div class="cv-entry-org"><strong>Panimalar Engineering College</strong> &middot; Chennai</div>
+              <ul class="entry-bullets">
+                <li>Assisted in building an AI-powered interview platform for mock tests and placement training.</li>
+                <li>Fine-tuned <strong>Llama 3.1 8B</strong> for an HR interview module deployed on DigitalOcean and built an Electron-based proctoring application.</li>
+                <li>Currently used by <strong>700+ students</strong> for placement preparation.</li>
+              </ul>
+            </article>
 
-              <article class="entry-item">
-                <div class="entry-header">
-                  <h4 class="entry-title">Smilestones Child Development Center &mdash; Distributed Child Tracker</h4>
-                  <span class="entry-date">Feb 2025</span>
-                </div>
-                <ul class="entry-bullets">
-                  <li>Assisted in developing a distributed child tracker app (Flutter + Supabase with hashing for confidentiality) used by doctors to monitor child development.</li>
-                  <li>Enhanced parent&ndash;doctor interaction and care coordination by <strong>30%</strong> over 6 months post-deployment; used by <strong>37 parents</strong>.</li>
-                </ul>
-              </article>
-            </div>
+            <article class="cv-entry">
+              <div class="cv-entry-head">
+                <h4 class="cv-entry-role">Outpatient Record Management Mobile App</h4>
+                <span class="entry-date">May 2025</span>
+              </div>
+              <div class="cv-entry-org"><strong>Stanley Govt Hospital</strong> &middot; Chennai</div>
+              <ul class="entry-bullets">
+                <li>Built an outpatient record management mobile app using Flutter and local Hive database with authentication, access control, and resource allocation.</li>
+                <li>Improved patient data management by <strong>80%</strong>; used by <strong>40+ doctors</strong> and supporting <strong>400+ patient records</strong> in real time.</li>
+              </ul>
+            </article>
+
+            <article class="cv-entry">
+              <div class="cv-entry-head">
+                <h4 class="cv-entry-role">Distributed Child Development Tracker</h4>
+                <span class="entry-date">Feb 2025</span>
+              </div>
+              <div class="cv-entry-org"><strong>Smilestones Child Development Center</strong></div>
+              <ul class="entry-bullets">
+                <li>Assisted in developing a distributed child tracker app (Flutter + Supabase with hashing for confidentiality) used by doctors to monitor child development.</li>
+                <li>Enhanced parent&ndash;doctor interaction and care coordination by <strong>30%</strong> over 6 months post-deployment; used by <strong>37 parents</strong>.</li>
+              </ul>
+            </article>
           </div>
 
+          <!-- Education -->
           <div class="section-block">
             <h3>Education</h3>
-            <div class="entry-item">
-              <div class="entry-header">
-                <h4 class="entry-title">Panimalar Engineering College &mdash; Chennai, Tamil Nadu, India</h4>
+            <article class="cv-entry">
+              <div class="cv-entry-head">
+                <h4 class="cv-entry-role">B.Tech in Artificial Intelligence &amp; Data Science</h4>
                 <span class="entry-date">Aug 2023 &ndash; Present</span>
               </div>
+              <div class="cv-entry-org"><strong>Panimalar Engineering College</strong> &middot; Chennai, Tamil Nadu, India</div>
               <p style="margin-bottom: 6px;">
-                <strong>B.Tech in Artificial Intelligence &amp; Data Science (AI &amp; DS)</strong> &middot;
                 CGPA: <strong>8.01 / 10</strong>
               </p>
               <p style="margin-bottom: 0;">
                 <strong>Relevant Coursework:</strong> Matrices and Calculus, Data Structures and Algorithms (DSA), Data Analytics, Machine Learning.
               </p>
-            </div>
+            </article>
           </div>
         </div>
 
@@ -136,11 +158,6 @@
             Malayalam (Basic)<br>
             Telugu (Basic)
           </div>
-          <div class="news-item">
-            <strong>Direct Contact</strong><br>
-            Email: <a href="mailto:nsrithan15@mail.com">nsrithan15@mail.com</a><br>
-            Phone: +91 9150229260
-          </div>
           <div style="margin-top: 14px;">
             <a class="button" href="achievements.html">Achievements &amp; Patents &rarr;</a>
           </div>
@@ -150,19 +167,26 @@
   </section>
 
   <footer>
-    <div class="container footer-inner">
-      <div>&copy; 2026 Rithan N &middot; Chennai, Tamil Nadu, India</div>
+    <div class="container footer-inner footer-inner--minimal">
       <div class="footer-links">
-        <a href="index.html">Main</a>
-        <a href="research.html">Research</a>
-        <a href="projects.html">Projects</a>
-        <a href="experience.html">Experience</a>
-        <a href="achievements.html">Achievements</a>
+        <a href="mailto:nsrithan15@mail.com">nsrithan15@mail.com</a>
         <a href="https://www.linkedin.com/in/rithan-n" target="_blank" rel="noopener noreferrer">LinkedIn</a>
         <a href="https://github.com/Rithan377" target="_blank" rel="noopener noreferrer">GitHub</a>
       </div>
     </div>
   </footer>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      var btn = document.getElementById("toggle-cv-preview");
+      var box = document.getElementById("cv-preview-box");
+      if (!btn || !box) return;
+      btn.addEventListener("click", function () {
+        var isOpen = box.classList.toggle("is-open");
+        btn.setAttribute("aria-expanded", String(isOpen));
+        btn.textContent = isOpen ? "Hide CV Preview" : "Preview CV";
+      });
+    });
+  </script>
 </body>
 </html>
-
