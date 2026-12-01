@@ -1,0 +1,10 @@
+# Raw local reference inputs (not needed for hosted site)
+Pasted image.png
+jouran_fixed.docx
+
+# OS / editor artifacts
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+__pycache__/

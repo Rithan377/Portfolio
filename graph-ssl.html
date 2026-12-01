@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Graph-Based SSL for Space Object Inference — Rithan N</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header>
+    <div class="menu-row">
+      <div class="container menu-inner">
+        <a class="brand-mark" href="index.html"><strong>Rithan N</strong> &middot; Portfolio</a>
+        <nav aria-label="Primary Navigation">
+          <ul class="main-menu">
+            <li><a href="index.html">Main</a></li>
+            <li class="active"><a href="research.html">Research</a></li>
+            <li><a href="projects.html">Projects</a></li>
+            <li><a href="experience.html">Experience</a></li>
+            <li><a href="achievements.html">Achievements</a></li>
+          </ul>
+        </nav>
+      </div>
+    </div>
+
+    <div class="header-row header-row--subpage">
+      <div class="container">
+        <h1 class="hero-name"><a href="index.html">Rithan N</a></h1>
+        <h2 class="subpage-title">Graph-Based Semi-Supervised Learning for Inference of Anonymous Objects in Space</h2>
+        <p class="subpage-subtitle">
+          Space Situational Awareness via Adaptive KNN Graphs, Graph Laplacian Propagation &amp; Bayesian Open-Set Discovery
+        </p>
+      </div>
+    </div>
+  </header>
+
+  <section id="content">
+    <div class="container">
+      <!-- Top Profile / Code Banner -->
+      <div class="repo-topbar">
+        <div>
+          <span class="repo-topbar-label">Author &amp; Code Profile</span>
+          <a class="repo-topbar-url" href="https://github.com/Rithan377" target="_blank" rel="noopener noreferrer">
+            https://github.com/Rithan377 &middot; Panimalar Engineering College (AI &amp; Data Science)
+          </a>
+        </div>
+        <div class="repo-topbar-actions">
+          <a class="repo-btn" href="https://github.com/Rithan377" target="_blank" rel="noopener noreferrer">
+            GitHub Profile &rarr;
+          </a>
+          <a class="repo-btn repo-btn--secondary" href="research.html">All Research</a>
+        </div>
+      </div>
+
+      <div class="content-grid">
+        <div>
+          <!-- Core Idea & Pipeline -->
+          <div class="section-block">
+            <h3>What It Is &amp; Five-Stage Pipeline</h3>
+            <p>
+              Astronomical and Space Situational Awareness (SSA) surveys produce millions of
+              photometric and orbital observations, yet confirmed spectroscopic labels remain rare
+              and costly. Standard supervised classifiers degrade under scarce annotations and cannot
+              recognize previously uncataloged objects.
+            </p>
+            <p>
+              Our <strong>Graph-Based Semi-Supervised (GSS)</strong> framework turns a small set
+              of confirmed spectroscopic seeds plus abundant unlabelled observations into calibrated
+              class probabilities and open-set anomaly flags across five stages:
+            </p>
+            <div class="img-border" style="margin: 14px 0 18px;">
+              <img src="images/gss_fig1_pipeline.png" alt="GSS Five-Stage Pipeline">
+            </div>
+            <ul class="entry-bullets">
+              <li><strong>HistGradientBoosting Feature Embedding:</strong> Robust-scales and embeds heterogeneous photometric fluxes, Keplerian orbital elements, and observational features.</li>
+              <li><strong>Adaptive KNN Similarity Graph:</strong> Links confirmed and unlabelled objects with locally scaled Gaussian edge weights on the observation manifold.</li>
+              <li><strong>Normalized Graph Laplacian Label Propagation:</strong> Diffuses confirmed spectroscopic labels across connected neighborhoods until harmonic energy convergence.</li>
+              <li><strong>Bayesian Dirichlet Posterior &amp; Anonymous Flagging:</strong> Converts converged graph scores into Dirichlet class probabilities and Shannon entropy, flagging low-confidence or high-entropy objects as potential anonymous space objects.</li>
+            </ul>
+          </div>
+
+          <!-- Experimental Evaluation on Hubble Deep Field -->
+          <div class="section-block">
+            <h3>Hubble Deep Field Evaluation &amp; Quantitative Comparison</h3>
+            <p>
+              Evaluated on <strong>2,505 detected astronomical sources</strong> in the Hubble Deep
+              Field (described by flux, area, peak intensity, elongation, and color), GSS classifies
+              extended and compact objects while isolating uncertain detections as red-ringed
+              anonymous candidates for follow-up.
+            </p>
+            <div class="figure-grid">
+              <figure class="figure-card">
+                <img src="images/gss_fig6_hdf_input.png" alt="Hubble Deep Field Input Survey Image">
+                <figcaption>
+                  Input Hubble Deep Field image with 2,505 detected sources.
+                </figcaption>
+              </figure>
+              <figure class="figure-card">
+                <img src="images/gss_fig6_hdf_output.png" alt="GSS Output Class and Anonymous Flags">
+                <figcaption>
+                  GSS output: extended (yellow), compact (green), and flagged anonymous candidates (red rings).
+                </figcaption>
+              </figure>
+            </div>
+
+            <div class="img-border" style="margin-bottom: 16px;">
+              <img src="images/gss_fig9_benchmark.png" alt="GSS Performance Benchmark Against Active Learning and Evidential Learning">
+            </div>
+
+            <table class="stats-table">
+              <thead>
+                <tr>
+                  <th>Method</th>
+                  <th>Accuracy</th>
+                  <th>Precision</th>
+                  <th>Recall</th>
+                  <th>Specificity</th>
+                  <th>F1 Score</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="is-best">
+                  <td>Proposed GSS</td>
+                  <td>1.000</td>
+                  <td>1.000</td>
+                  <td>0.981</td>
+                  <td>0.974</td>
+                  <td>0.986</td>
+                </tr>
+                <tr>
+                  <td>Active Learning Baseline</td>
+                  <td>0.920</td>
+                  <td>0.944</td>
+                  <td>0.821</td>
+                  <td>0.693</td>
+                  <td>0.875</td>
+                </tr>
+                <tr>
+                  <td>Evidential Learning Baseline</td>
+                  <td>0.965</td>
+                  <td>0.920</td>
+                  <td>0.900</td>
+                  <td>0.981</td>
+                  <td>0.910</td>
+                </tr>
+              </tbody>
+            </table>
+
+            <div class="tag-row">
+              <span class="tag">Graph-Based SSL</span>
+              <span class="tag">HistGradientBoosting</span>
+              <span class="tag">Adaptive KNN Graph</span>
+              <span class="tag">Graph Laplacian Propagation</span>
+              <span class="tag">Dirichlet Bayesian Uncertainty</span>
+              <span class="tag">Hubble Deep Field (2,505 Sources)</span>
+            </div>
+          </div>
+        </div>
+
+        <aside class="sidebar-col">
+          <h3>Research Snapshot</h3>
+          <div class="news-item">
+            <strong>Authors</strong><br>
+            Rithan N., Premachand C., S. Malathi<br>
+            Panimalar Engineering College, Chennai
+          </div>
+          <div class="news-item">
+            <strong>Top Benchmark Score</strong><br>
+            <strong>1.000</strong> Accuracy &middot; <strong>0.986</strong> F1 Score across 2,505 Hubble Deep Field sources.
+          </div>
+          <div class="news-item">
+            <strong>Adaptive KNN Visual</strong><br>
+            <img src="images/gss_fig3_knn_graph.png" alt="Adaptive KNN Similarity Graph" style="margin-top:8px; border:1px solid #e5e5e5;">
+          </div>
+          <div class="news-item">
+            <strong>Other Research</strong><br>
+            <a href="connectome-orthocop.html">Connectome OrthoCop</a><br><br>
+            <a href="pdcl.html">PDCL &mdash; Parallel Dimensional Core Learning</a>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>&copy; 2026 Rithan N &middot; Chennai, Tamil Nadu, India</div>
+      <div class="footer-links">
+        <a href="index.html">Main</a>
+        <a href="research.html">Research</a>
+        <a href="projects.html">Projects</a>
+        <a href="experience.html">Experience</a>
+        <a href="achievements.html">Achievements</a>
+        <a href="https://www.linkedin.com/in/rithan-n" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="https://github.com/Rithan377" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

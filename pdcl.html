@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PDCL — Parallel Dimensional Core Learning — Rithan N</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header>
+    <div class="menu-row">
+      <div class="container menu-inner">
+        <a class="brand-mark" href="index.html"><strong>Rithan N</strong> &middot; Portfolio</a>
+        <nav aria-label="Primary Navigation">
+          <ul class="main-menu">
+            <li><a href="index.html">Main</a></li>
+            <li class="active"><a href="research.html">Research</a></li>
+            <li><a href="projects.html">Projects</a></li>
+            <li><a href="experience.html">Experience</a></li>
+            <li><a href="achievements.html">Achievements</a></li>
+          </ul>
+        </nav>
+      </div>
+    </div>
+
+    <div class="header-row header-row--subpage">
+      <div class="container">
+        <h1 class="hero-name"><a href="index.html">Rithan N</a></h1>
+        <h2 class="subpage-title">PDCL &mdash; Parallel Dimensional Core Learning</h2>
+        <p class="subpage-subtitle">
+          A Library-Free Graph-Based Multidimensional Deep Learning Architecture (USD 1,000 Funded)
+        </p>
+      </div>
+    </div>
+  </header>
+
+  <section id="content">
+    <div class="container">
+      <!-- GitHub Repository Banner at the Top -->
+      <div class="repo-topbar">
+        <div>
+          <span class="repo-topbar-label">GitHub Repository</span>
+          <a class="repo-topbar-url" href="https://github.com/Rithan377/pdcl" target="_blank" rel="noopener noreferrer">
+            https://github.com/Rithan377/pdcl
+          </a>
+        </div>
+        <div class="repo-topbar-actions">
+          <a class="repo-btn" href="https://github.com/Rithan377/pdcl" target="_blank" rel="noopener noreferrer">
+            Open GitHub Repo &rarr;
+          </a>
+          <a class="repo-btn repo-btn--secondary" href="research.html">All Research</a>
+        </div>
+      </div>
+
+      <div class="content-grid">
+        <div>
+          <!-- Banner -->
+          <div class="section-block">
+            <div class="img-border" style="margin-bottom: 18px;">
+              <img src="images/pdcl_banner.png" alt="PDCL — Parallel Dimensional Core Learning Banner">
+            </div>
+            <h3>What PDCL Is</h3>
+            <p>
+              <strong>Parallel Dimensional Core Learning (PDCL)</strong> is a graph-based
+              multidimensional deep learning architecture built entirely from first-principles
+              matrix calculus—with <strong>zero deep learning framework dependencies</strong>
+              (no PyTorch, TensorFlow, or JAX). Every forward pass, analytical backward pass,
+              attention operator, LayerNorm, and optimizer step is derived by hand and dispatched
+              transparently across <strong>NumPy</strong> (CPU) and <strong>CuPy</strong> (NVIDIA CUDA GPU).
+            </p>
+            <p>
+              Instead of relying on a single monolithic network with uniform data-parallel gradient
+              averaging and rigid top-<em>K</em> pruning, PDCL partitions computation across
+              <em>D</em> independent dimensional clones that coordinate through an evolving
+              representation-correlation graph and a three-phase evolutionary training schedule.
+            </p>
+          </div>
+
+          <!-- Core Architectural Mechanisms -->
+          <div class="section-block">
+            <h3>Five Core Architectural Mechanisms</h3>
+            <div class="img-border" style="margin-bottom: 18px;">
+              <img src="images/slide-pdcl.svg" alt="PDCL Five Core Mechanisms Architecture">
+            </div>
+            <ul class="entry-bullets">
+              <li><strong>Parallel Dimension Engine (PDE):</strong> Runs <em>D</em> independent dimension clones (16 dimensions &times; ~7.5M parameters = ~120M total parameters) executing partitioned forward and backward passes in parallel.</li>
+              <li><strong>Cross-Dimension Correlation Graph (CDCG):</strong> Computes pairwise Pearson correlations across dimensional hidden activations to weight gradient aggregation by graph degree centrality, attenuating noisy or divergent updates.</li>
+              <li><strong>Core Burst Backpropagation (CBB):</strong> Identifies the highest-variance &ldquo;burst center&rdquo; feature in each weight matrix and applies exponential gradient decay (&beta; = 2.0) outward to focus updates where signal is strongest.</li>
+              <li><strong>Adaptive Soft Pruning (ASP):</strong> Replaces non-differentiable hard top-<em>K</em> masking with a continuous sigmoid gate calibrated per document (&tau; = &mu;<sub>s</sub> + <em>k</em>&sigma;<sub>s</sub>), settling dynamically at ~31% token retention (~70% background noise filtered).</li>
+              <li><strong>Three-Way Group Relationship Detector (GRD):</strong> Captures trilinear third-order interactions across token triplets beyond standard pairwise query-key attention.</li>
+            </ul>
+          </div>
+
+          <!-- Experimental Validation -->
+          <div class="section-block">
+            <h3>Experimental Validation &amp; Benchmarks</h3>
+            <p>
+              Validated on a 15,000-sample noisy document extractive question-answering corpus
+              (3,800 low, 7,524 medium, and 3,676 high-noise samples across 12 financial metrics;
+              194-token average length) using an NVIDIA GeForce RTX 4080 (11.5 GB VRAM):
+            </p>
+            <table class="stats-table">
+              <thead>
+                <tr>
+                  <th>Benchmark Metric</th>
+                  <th>Observed Result</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Architecture Scale</td>
+                  <td>16 Dimension Clones (~120M total parameters, d<sub>model</sub> = 512, 16 heads)</td>
+                </tr>
+                <tr>
+                  <td>VRAM Footprint &amp; Stability</td>
+                  <td>9.46 GB / 11.60 GB (81.6% capacity) &middot; Zero OOM incidents</td>
+                </tr>
+                <tr>
+                  <td>Full 80-Epoch Training Duration</td>
+                  <td>197.2 minutes (~3.28 hours) with 3-phase evolutionary unfreezing</td>
+                </tr>
+                <tr class="is-best">
+                  <td>Adaptive Soft Pruning Sparsity</td>
+                  <td>~31% critical tokens retained (~70% noise eliminated) with exact span recovery</td>
+                </tr>
+              </tbody>
+            </table>
+            <div class="tag-row">
+              <span class="tag">Zero Framework (NumPy / CuPy)</span>
+              <span class="tag">16 Parallel Dimensions (~120M Params)</span>
+              <span class="tag">Pearson Gradient Graph</span>
+              <span class="tag">Core Burst Backprop</span>
+              <span class="tag">USD 1,000 Grant (2026)</span>
+            </div>
+          </div>
+        </div>
+
+        <aside class="sidebar-col">
+          <h3>Quick Summary</h3>
+          <div class="news-item">
+            <strong>Funding</strong><br>
+            Awarded <strong>USD 1,000</strong> in research funding (2026).
+          </div>
+          <div class="news-item">
+            <strong>Three-Phase Training</strong><br>
+            Phase 1: Warmup &rarr; Phase 2: Adaptive Soft + EMA Connection Pruning &rarr; Phase 3: Global Unfreezing.
+          </div>
+          <div class="news-item">
+            <strong>Implementation</strong><br>
+            Hand-coded matrix calculus in <code>pdcl_dimension_engine.py</code>, <code>pdcl_graph_formation.py</code>,
+            <code>pdcl_burst_backprop.py</code>, and <code>pdcl_pruning.py</code>.
+          </div>
+          <div class="news-item">
+            <strong>Other Research</strong><br>
+            <a href="connectome-orthocop.html">Connectome OrthoCop</a><br><br>
+            <a href="graph-ssl.html">Graph-Based SSL for Anonymous Space Objects</a>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>&copy; 2026 Rithan N &middot; Chennai, Tamil Nadu, India</div>
+      <div class="footer-links">
+        <a href="index.html">Main</a>
+        <a href="research.html">Research</a>
+        <a href="projects.html">Projects</a>
+        <a href="experience.html">Experience</a>
+        <a href="achievements.html">Achievements</a>
+        <a href="https://www.linkedin.com/in/rithan-n" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="https://github.com/Rithan377" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

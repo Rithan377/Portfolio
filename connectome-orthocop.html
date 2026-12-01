@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Connectome OrthoCop — Rithan N</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header>
+    <div class="menu-row">
+      <div class="container menu-inner">
+        <a class="brand-mark" href="index.html"><strong>Rithan N</strong> &middot; Portfolio</a>
+        <nav aria-label="Primary Navigation">
+          <ul class="main-menu">
+            <li><a href="index.html">Main</a></li>
+            <li class="active"><a href="research.html">Research</a></li>
+            <li><a href="projects.html">Projects</a></li>
+            <li><a href="experience.html">Experience</a></li>
+            <li><a href="achievements.html">Achievements</a></li>
+          </ul>
+        </nav>
+      </div>
+    </div>
+
+    <div class="header-row header-row--subpage">
+      <div class="container">
+        <h1 class="hero-name"><a href="index.html">Rithan N</a></h1>
+        <h2 class="subpage-title">Connectome OrthoCop</h2>
+        <p class="subpage-subtitle">
+          Biologically Embodied Neuro-Robotic Flight Control Powered by the Real <em>Drosophila melanogaster</em> Connectome
+        </p>
+      </div>
+    </div>
+  </header>
+
+  <section id="content">
+    <div class="container">
+      <!-- GitHub Repository Banner at the Top -->
+      <div class="repo-topbar">
+        <div>
+          <span class="repo-topbar-label">GitHub Repository</span>
+          <a class="repo-topbar-url" href="https://github.com/Rithan377/Connectome_ornothocop" target="_blank" rel="noopener noreferrer">
+            https://github.com/Rithan377/Connectome_ornothocop
+          </a>
+        </div>
+        <div class="repo-topbar-actions">
+          <a class="repo-btn" href="https://github.com/Rithan377/Connectome_ornothocop" target="_blank" rel="noopener noreferrer">
+            Open GitHub Repo &rarr;
+          </a>
+          <a class="repo-btn repo-btn--secondary" href="research.html">All Research</a>
+        </div>
+      </div>
+
+      <div class="content-grid">
+        <div>
+          <!-- Embedded IRL Demonstration Video -->
+          <div class="section-block">
+            <h3>Hardware &amp; Simulation Demonstration (v3.8 IRL)</h3>
+            <div class="video-frame">
+              <video controls playsinline preload="metadata" poster="images/orthocop_banner.png">
+                <source src="visualizations/orthocop_v3_8_irl.mp4" type="video/mp4">
+                Your browser does not support HTML5 video. You can access
+                <a href="visualizations/orthocop_v3_8_irl.mp4">visualizations/orthocop_v3_8_irl.mp4</a> directly.
+              </video>
+              <p class="video-caption">
+                Connectome OrthoCop v3.8 IRL closed-loop simulation (57.47 mg | 35.1 mm wingspan):
+                6-legged piezoelectric walking, PZT wing takeoff &amp; flight, and 6-foot grounded landing.
+              </p>
+            </div>
+          </div>
+
+          <!-- Core Concept & Connectome Substrate -->
+          <div class="section-block">
+            <h3>What It Is &amp; Connectome Architecture</h3>
+            <p>
+              <strong>Connectome OrthoCop</strong> bridges full-CNS biological connectomics with
+              5,000 Hz multi-body aerodynamic simulation to control flapping-wing flight without
+              hand-tuned heuristics. From the Janelia / FlyWire electron microscopy connectome of
+              <em>Drosophila melanogaster</em>, a targeted reverse <em>k</em>-hop graph reduction
+              from 62 wing motor neurons and 381 leg motor neurons yields an active sensorimotor
+              subnetwork of <strong>10,668 neurons</strong> and <strong>527,309 directed synapses</strong>.
+            </p>
+            <p>
+              Simulated as Leaky Integrate-and-Fire (LIF) neurons in <strong>Brian2</strong>
+              (&tau;<sub>m</sub> = 10 ms) and decoded into wing torque biases within Google DeepMind&rsquo;s
+              <strong>FlyBody MuJoCo</strong> environment (<em>Re</em> &approx; 100&ndash;150, 200 Hz
+              wingbeat), the hybrid connectome + RL controller executes terrestrial jump takeoffs
+              (1.2 m/s), cruise flight (2.32 m/s), 3D B-spline acrobatic loops, and recovery from
+              6.0 rad/s crosswind gusts in <strong>21.4 ms</strong> with 0.0 cm altitude drop.
+            </p>
+            <div class="figure-grid">
+              <figure class="figure-card">
+                <img src="images/fig1_connectome_network_topology.png" alt="Connectome Network Topology and Centrality">
+                <figcaption>
+                  Synaptic in/out-degree distributions, betweenness centrality across circuit tiers,
+                  and weighted synaptic strength of the 10,668-neuron flight subnetwork.
+                </figcaption>
+              </figure>
+              <figure class="figure-card">
+                <img src="images/exploratory_flight_3d_profile.png" alt="3D Exploratory Free-Flight Trajectory">
+                <figcaption>
+                  7-zone 3D exploratory flight trajectory, arena coverage, and connectome motor
+                  telemetry at 1.0&times; biological speed.
+                </figcaption>
+              </figure>
+            </div>
+          </div>
+
+          <!-- Statistical Validation & Telemetry -->
+          <div class="section-block">
+            <h3>Statistical Validation, Ablations &amp; Telemetry</h3>
+            <p>
+              Across Monte Carlo perturbation trials under stochastic crosswinds and targeted
+              neuron-ablation studies, the 10,668-neuron comprehensive connectome reduced gust
+              recovery time by <strong>55%</strong> compared to standalone RL (21.4 ms vs. ~50 ms),
+              maintaining 0.8&deg; roll and 1.1&deg; pitch RMS error. Ablating descending steering
+              neurons (<code>DNae014</code> / <code>DNb01</code>) increased crash risk from
+              &lt;2% to 41%, while ablating haltere mechanoreceptors eliminated gyroscopic damping.
+            </p>
+
+            <div class="figure-grid">
+              <figure class="figure-card">
+                <img src="images/fig10_flybody_connectome_ablation_and_monte_carlo.png" alt="Monte Carlo Reliability and Haltere Latency Sensitivity">
+                <figcaption>
+                  Monte Carlo attitude error across ablations (95% Student-<em>t</em> CI) and
+                  haltere axonal delay sensitivity.
+                </figcaption>
+              </figure>
+              <figure class="figure-card">
+                <img src="images/comprehensive_vs_baseline_stability.png" alt="Baseline 897n vs Comprehensive 10,668n Connectome Stability">
+                <figcaption>
+                  Closed-loop flight stability comparison: minimal baseline (897n) vs.
+                  comprehensive connectome (10,668n) under 6 rad/s roll perturbation.
+                </figcaption>
+              </figure>
+              <figure class="figure-card">
+                <img src="images/mobility_maneuvers_profile.png" alt="Multi-Maneuver Mission Telemetry">
+                <figcaption>
+                  Continuous multi-maneuver telemetry across jump takeoff, hover, sprint, yaw turn,
+                  banked diagonal, and gust rejection.
+                </figcaption>
+              </figure>
+              <figure class="figure-card">
+                <img src="images/acrobatic_flight_profile.png" alt="42-Waypoint 3D Acrobatic Flight Profile">
+                <figcaption>
+                  23.77 s 3D acrobatic B-spline trajectory (19.02 m path, 100% survival across 118,860
+                  timesteps at 5,000 Hz).
+                </figcaption>
+              </figure>
+            </div>
+          </div>
+
+          <!-- Neuromorphic FPGA & Hardware Embodiment -->
+          <div class="section-block">
+            <h3>Neuromorphic FPGA &amp; Physical Ornithopter Architecture</h3>
+            <p>
+              To bring biological flight control to sub-10g ornithopters (&lt;1 ms latency, &lt;50 mW
+              power budget), the 10,668-neuron sparse CSR matrix (~99.5% sparse) is mapped onto a
+              4-way SIMD systolic LIF core targeting Lattice Certus-NX / AMD Xilinx FPGAs within an
+              <strong>&lt;85 &mu;s</strong> closed-loop cycle budget alongside custom flex-PCB and
+              PZT wing actuator hardware.
+            </p>
+            <div class="figure-grid">
+              <figure class="figure-card">
+                <img src="images/v3_8_fpga_architecture.png" alt="FPGA Systolic LIF Hardware Architecture">
+                <figcaption>
+                  4-way SIMD SNN + RL actor architecture on Lattice Certus-NX FPGA with OSPI HyperRAM
+                  CSR synaptic storage.
+                </figcaption>
+              </figure>
+              <figure class="figure-card">
+                <img src="images/v3_8_flex_pcb_top.png" alt="OrthoCop v3.8 Flex PCB Top Layout">
+                <figcaption>
+                  OrthoCop v3.8 flexible PCB layout integrating IMU/haltere strain interfaces and
+                  piezoelectric wing drivers.
+                </figcaption>
+              </figure>
+            </div>
+            <div class="tag-row">
+              <span class="tag">Drosophila Connectome (10,668N / 527K Edges)</span>
+              <span class="tag">Brian2 SNN</span>
+              <span class="tag">MuJoCo FlyBody (5,000 Hz)</span>
+              <span class="tag">Monte Carlo &amp; Ablation Stats</span>
+              <span class="tag">FPGA Systolic LIF Core</span>
+            </div>
+          </div>
+        </div>
+
+        <aside class="sidebar-col">
+          <h3>Key Metrics</h3>
+          <div class="news-item">
+            <strong>Connectome Scale</strong><br>
+            10,668 Neurons &middot; 527,309 Synapses (~99.5% sparse)
+          </div>
+          <div class="news-item">
+            <strong>Gust Rejection</strong><br>
+            21.4 ms recovery from 6.0 rad/s roll kick (0.0 cm altitude drop)
+          </div>
+          <div class="news-item">
+            <strong>Acrobatic Flight</strong><br>
+            19.02 m 3D path &middot; 15.65 cm mean tracking error &middot; 100% survival
+          </div>
+          <div class="news-item">
+            <strong>Hardware Target</strong><br>
+            57.47 mg &middot; 35.1 mm wingspan &middot; &lt;85 &mu;s FPGA loop
+          </div>
+          <div class="news-item">
+            <strong>Other Research</strong><br>
+            <a href="pdcl.html">PDCL &mdash; Parallel Dimensional Core Learning</a><br><br>
+            <a href="graph-ssl.html">Graph-Based SSL for Anonymous Space Objects</a>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>&copy; 2026 Rithan N &middot; Chennai, Tamil Nadu, India</div>
+      <div class="footer-links">
+        <a href="index.html">Main</a>
+        <a href="research.html">Research</a>
+        <a href="projects.html">Projects</a>
+        <a href="experience.html">Experience</a>
+        <a href="achievements.html">Achievements</a>
+        <a href="https://www.linkedin.com/in/rithan-n" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="https://github.com/Rithan377" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
